@@ -142,17 +142,9 @@ section{scroll-margin-top:110px}
 <button onclick="faq()">聞く</button><div id="faqout" style="margin-top:10px"></div></div></section>
 
 <section id="survey" style="display:none"><div class="card"><h2>利用後チェック</h2>
-<p class="note">退出時に送信してください。清掃が不十分な場合は管理費用2,000円、1時間を超える対応は1分25円を追加で請求します。開始より早い入室はその時点から利用開始、終了超過は1時間単位で追加料金がかかります。</p>
-<label>利用開始時刻<span class="req">必須</span><input id="svStart" type="time"></label>
-<label>利用終了時刻<span class="req">必須</span><input id="svEnd" type="time"></label>
-<label>最終的な利用人数<span class="req">必須</span><input id="svPeople" type="number" min="1"></label>
-<label>満足度（1〜5）<input id="sv1" type="number" min="1" max="5" value="5"></label>
-<label>清掃・片付けはできましたか<select id="sv2"><option>はい</option><option>いいえ</option></select></label>
-<label class="check"><input type="checkbox" id="svAll">利用後チェックシートの内容を、すべて確認しました<span class="req">必須</span></label>
-<label>清掃写真<span class="req">必須</span><input id="sv3" type="file" accept="image/*" required></label>
-<p class="note">利用後の清掃写真をここから送ってください。写真を選ばないと送信できません。試作では実際に送信されません。</p>
-<label>意見・要望<textarea id="sv4"></textarea></label>
-<button class="cta" onclick="submitSurvey()">送信（モック）</button>
+<p class="note">退出時に、既存のGoogleフォームから送信してください。利用後チェックの正本はGoogleフォームです。清掃写真（必須）もフォームの案内に従って送ってください。</p>
+<p class="note">清掃が不十分な場合は管理費用2,000円、1時間を超える対応は1分25円を追加で請求します。開始より早い入室はその時点から利用開始、終了超過は1時間単位で追加料金がかかります。</p>
+<button class="cta" onclick="window.open('https://forms.gle/zwXnne37tYLxQqeP9','_blank')">利用後チェックフォームを開く</button>
 <button class="sub" onclick="show('home')">ホームへ戻る</button></div></section>
 
 <section id="inquiry" style="display:none"><div class="card"><h2>問い合わせ</h2>
@@ -226,10 +218,6 @@ function makeReceipt(q){const name=document.getElementById('rcpt').value.trim()|
  document.getElementById('receiptArea').scrollIntoView({behavior:'smooth',block:'start'});}
 function pay(){if(!document.getElementById('agree').checked)return alert('キャンセル規定への同意が必要です');const q=calc();alert('モック: Square決済が完了しました（実決済なし）。予約が確定し、領収書を自動で作成します');makeReceipt(q);}
 function submitInquiry(){if(!document.getElementById('ibody').value.trim())return alert('内容を入力してください');alert('モック: 担当者へ通知（実送信なし）');}
-function submitSurvey(){if(!document.getElementById('svStart').value||!document.getElementById('svEnd').value)return alert('利用開始時刻と利用終了時刻を入力してください');
- if(!document.getElementById('svPeople').value)return alert('最終的な利用人数を入力してください');
- if(!document.getElementById('svAll').checked)return alert('チェックシートの内容をすべて確認して、チェックを入れてください');
- const f=document.getElementById('sv3');if(!f.files||!f.files.length)return alert('清掃写真を選んでください。写真がないと送信できません');alert('モック: 利用後チェックと清掃写真を記録（実送信なし）');}
 function faq(){var t=document.getElementById('faqin').value,o=document.getElementById('faqout');
  if(/特別|フード|返金/.test(t))o.textContent='担当者へ通知します。しばらくお待ちください（モック）';
  else if(/料金|いくら/.test(t))o.textContent='会場費は平日1時間2,000円・3時間5,000円・10時間以上12,000円、土日祝は各2倍。管理費2,000円は初回は必須、2回目以降は任意です。';
