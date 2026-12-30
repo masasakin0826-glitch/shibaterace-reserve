@@ -68,7 +68,7 @@ section{scroll-margin-top:110px}
 <p class="note" style="text-align:center">予約には会員番号＋メール確認が必要です。</p>
 <div class="card"><h2>予約の流れ</h2>
 <div class="flow"><div class="fnum">1</div><p><b>空きを見て日時を選ぶ</b><br><span class="note">1時間以上・1時間単位で選べます。</span></p></div>
-<div class="flow"><div class="fnum">2</div><p><b>会員確認をしてSquareで支払う</b><br><span class="note">仮押さえ10分。決済が終わったら確定します。お支払いはSquareのみです。</span></p></div>
+<div class="flow"><div class="fnum">2</div><p><b>会員確認をしてクレジットカードで支払う</b><br><span class="note">お支払いはクレジットカードのみです。予約の時にこの画面で支払います。仮押さえは10分で、支払いが終わったら予約が確定します。</span></p></div>
 <div class="flow"><div class="fnum">3</div><p><b>前日20:00に案内が届く</b><br><span class="note">必要な情報と入室パスワードは前日20:00に届きます。</span></p></div></div>
 <div class="card"><h2>キャンセル規定・利用の注意</h2><p>キャンセル料は会場費に対して、3日前50%・前日・2日前80%・当日100%です。返金時の事務手数料は150円です。</p>
 <p>清掃が不十分な場合は、管理費用として2,000円を請求します。1時間を超える対応が必要な場合は、1分あたり25円を追加で請求します。<br>開始時間より早く入室した場合は、その時点から利用開始となります。<br>終了時間を超えた場合は、超過した時間も利用時間として計算し、1時間単位で追加料金がかかります。</p></div>
@@ -120,12 +120,12 @@ section{scroll-margin-top:110px}
 
 <section id="confirm" style="display:none">
 <div class="steps"><span class="step">日時</span><span class="step">入力</span><span class="step on">確認・同意</span><span class="step">決済</span></div>
-<div class="card"><h2>確認と決済</h2><p>仮押さえ10分。決済が終わったら確定します。</p><div id="quote2"></div>
+<div class="card"><h2>確認とお支払い</h2><p><b>お支払い方法: クレジットカードのみ</b></p><p>予約の時に、この画面でクレジットカードで支払います。仮押さえは10分です。支払いが終わったら予約が確定し、領収書が自動で作成されます。入室パスワードは利用日前日の20:00に案内します。</p><div id="quote2"></div>
 <label>領収書の宛名<input id="rcpt" placeholder="例: ○○商店"></label>
 <p class="note">領収書は決済が終わると自動で作成して、この画面に表示します。発行者は株式会社MassyCraftです。本書類は適格請求書ではありません（登録番号はありません）。</p><div id="receiptArea"></div>
 <label class="check"><input type="checkbox" id="agree">キャンセル規定（会場費に対して3日前50%・前日・2日前80%・当日100%）に同意します<span class="req">必須</span></label>
-<button class="cta" onclick="pay()">Squareで支払う</button>
-<p class="note">お支払いはSquareのみです。</p>
+<button class="cta" onclick="pay()">クレジットカードで支払う</button>
+<p class="note">お支払いはクレジットカードのみです。現金や振込では受け付けていません。</p>
 <button class="sub" onclick="show('reserve')">日時・入力へ戻る</button></div></section>
 
 <section id="mypage" style="display:none"><div class="card"><h2>予約の確認・変更</h2><div id="myres"></div>
@@ -215,7 +215,7 @@ function esc(t){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;',
 function makeReceipt(q){const name=document.getElementById('rcpt').value.trim()||document.getElementById('receiptName').value.trim()||DUMMY.name;const d=new Date();const issued=d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日';
  document.getElementById('receiptArea').innerHTML='<div class="card" style="margin:12px 0 0;border:2px solid #17503f"><h2 style="text-align:center">領収書</h2><p>'+esc(name)+' 様</p><div class="bigprice" style="text-align:center">'+q.total.toLocaleString()+'円</div><p style="text-align:center">但し、レンタルスペース利用料として</p><table>'+q.lines.map(l=>'<tr><td>'+esc(l[0])+'</td><td>'+l[1].toLocaleString()+'円</td></tr>').join('')+'</table><p class="note">利用日: '+sel.date+' '+sel.start+':00〜'+(sel.start+(+document.getElementById('hours').value))+':00<br>発行日: '+issued+'<br>発行者: 株式会社MassyCraft<br>本書類は適格請求書ではありません（登録番号はありません）。<br>決済完了後に自動で作成しました。</p><button class="sub" onclick="window.print()">印刷・保存する</button></div>';
  document.getElementById('receiptArea').scrollIntoView({behavior:'smooth',block:'start'});}
-function pay(){if(!document.getElementById('agree').checked)return alert('キャンセル規定への同意が必要です');const q=calc();alert('Square決済が完了しました。予約が確定し、領収書を自動で作成します');makeReceipt(q);}
+function pay(){if(!document.getElementById('agree').checked)return alert('キャンセル規定への同意が必要です');const q=calc();alert('クレジットカードの支払いが完了しました。予約が確定し、領収書を自動で作成します');makeReceipt(q);}
 function submitInquiry(){if(!document.getElementById('ibody').value.trim())return alert('内容を入力してください');alert('担当者へ通知しました');}
 function faq(){var t=document.getElementById('faqin').value,o=document.getElementById('faqout');
  if(/特別|フード|返金/.test(t))o.textContent='担当者へ通知します。しばらくお待ちください';
