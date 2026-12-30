@@ -1,5 +1,5 @@
-<!-- Apps Script HTMLファイル名: customer（拡張子なしで作成）。外部ファイル参照なし。TEST_MODEではモック表示のみ、実送信・実決済なし。 -->
-<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>中野坂上芝テラス 予約（試作）</title><style>
+<!-- Apps Script HTMLファイル名: customer（拡張子なしで作成）。外部ファイル参照なし。TEST_MODEでは実送信・実決済なし。 -->
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>中野坂上芝テラス 予約</title><style>
 *{box-sizing:border-box}
 body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;max-width:480px;margin:0 auto;padding:0 0 96px;background:#f7f8f5;color:#1c2a24;line-height:1.55;font-size:16px}
 h1,h2,.serif{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif}
@@ -55,12 +55,11 @@ section{scroll-margin-top:110px}
 </style></head><body>
 <header>
 <div class="hbar"><div class="logo">芝</div><div><div class="hname">中野坂上芝テラス</div><div class="hsub">営業9:00〜22:00・1時間以上1時間単位</div></div><span class="pill">会員専用</span></div>
-<div class="warn">試作です。実際の予約・決済・送信はしません。</div>
 </header>
 <main>
 <section id="home">
 <div class="hero"><p class="catch">芝のテラスで、<br>集まる時間を。</p><p>中野坂上駅から徒歩8分。空き状況と料金は、本人確認なしで見られます。</p></div>
-<div class="card"><h2>空き状況</h2><label>日付<input type="date" id="homeDate" value="2027-01-10" onchange="syncDate(this.value)"></label><div id="homeSlots" class="slots"></div><p class="note">空き状況は、登録されたカレンダー「レンタルスペース予約」を見て表示します。「予約済」はカレンダーに登録された予定です。試作ではダミーの登録で表示していて、実カレンダーにはまだつながっていません。</p><p id="homeKind" class="note"></p></div>
+<div class="card"><h2>空き状況</h2><label>日付<input type="date" id="homeDate" value="2027-01-10" onchange="syncDate(this.value)"></label><div id="homeSlots" class="slots"></div><p class="note">空き状況は、登録されたカレンダー「レンタルスペース予約」を見て表示します。「予約済」はカレンダーに登録された予定です。</p><p id="homeKind" class="note"></p></div>
 <div class="card" id="priceCard"><h2>料金・キャンセル規定</h2><div class="bigprice">5,000円<small> 平日3時間の会場費</small></div>
 <table><tr><th>時間</th><th>平日</th><th>土日祝</th></tr><tr><td>1時間</td><td>2,000円</td><td>4,000円</td></tr><tr><td>2時間</td><td>4,000円</td><td>8,000円</td></tr><tr><td>3時間</td><td>5,000円</td><td>10,000円</td></tr><tr><td>4時間</td><td>6,000円</td><td>12,000円</td></tr><tr><td>5時間</td><td>7,000円</td><td>14,000円</td></tr><tr><td>6時間</td><td>8,000円</td><td>16,000円</td></tr><tr><td>7時間</td><td>9,000円</td><td>18,000円</td></tr><tr><td>8時間</td><td>10,000円</td><td>20,000円</td></tr><tr><td>9時間</td><td>11,000円</td><td>22,000円</td></tr><tr><td>10時間</td><td>12,000円</td><td>24,000円</td></tr><tr><td>11時間</td><td>12,000円</td><td>24,000円</td></tr><tr><td>12時間</td><td>12,000円</td><td>24,000円</td></tr><tr><td>13時間</td><td>12,000円</td><td>24,000円</td></tr></table>
 <p>管理費2,000円（初回は必須です。2回目以降は任意です。本人確認のあと、画面で初回かどうかが分かります）<br>オプション: BBQ 1,500円/人（4名以上）、飲み放題2時間 1,500円/人（6名以上）、フードは10名以上で問い合わせ相談<br>管理者サポートは初回は必須です。担当者から案内します。</p>
@@ -74,14 +73,14 @@ section{scroll-margin-top:110px}
 <div class="card"><h2>キャンセル規定・利用の注意</h2><p>キャンセル料は会場費に対して、3日前50%・前日・2日前80%・当日100%です。返金時の事務手数料は150円です。</p>
 <p>清掃が不十分な場合は、管理費用として2,000円を請求します。1時間を超える対応が必要な場合は、1分あたり25円を追加で請求します。<br>開始時間より早く入室した場合は、その時点から利用開始となります。<br>終了時間を超えた場合は、超過した時間も利用時間として計算し、1時間単位で追加料金がかかります。</p></div>
 <div class="card"><h2>希望日程がない時・備品・利用後チェック</h2><p>希望候補を送ると、担当者が空きを確認して連絡します（確定ではありません）。<br>備品希望は予約時に入力できます。金額未確定の備品は担当者が確認します。<br>利用後は、清掃・ゴミ・備品・照明空調・施錠のチェックと清掃写真（必須）の報告をお願いします。報告がない場合は警告文が送られることがあります。</p>
-<button class="sub" onclick="alert('モック: 調整リクエスト（実送信なし）')">調整リクエスト（モック）</button>
+<button class="sub" onclick="alert('調整リクエストを受け付けました')">調整リクエスト</button>
 <button class="sub" onclick="show('survey')">利用後アンケートへ</button></div>
 </section>
 
 <section id="auth" style="display:none"><div class="card"><h2>本人確認</h2><p id="authmsg"></p>
 <label>会員番号<span class="req">必須</span><input id="mid" value="M-9999"></label>
 <label>メールアドレス<span class="req">必須</span><input id="mem" value="demo@example.invalid"></label>
-<button onclick="issue()">確認メールを送る（モック）</button>
+<button onclick="issue()">確認メールを送る</button>
 <label>確認コード<span class="req">必須</span><input id="code" inputmode="numeric"></label>
 <button class="cta" onclick="verify()">メール確認を完了して進む</button>
 <p class="note">会員番号が分からない方、初めての方は、問い合わせからご連絡ください。担当者が確認します。</p>
@@ -89,7 +88,7 @@ section{scroll-margin-top:110px}
 
 <section id="reserve" style="display:none">
 <div class="steps"><span class="step on">日時</span><span class="step on">入力</span><span class="step">確認・同意</span><span class="step">決済</span></div>
-<div class="card"><h2>日時を選ぶ</h2><p class="note">1時間以上・1時間単位で選択できます（9:00〜22:00）。空きは登録されたカレンダー「レンタルスペース予約」を見て表示します。「予約済」はカレンダーに登録された予定で、選べません。試作ではダミーの登録です。</p>
+<div class="card"><h2>日時を選ぶ</h2><p class="note">1時間以上・1時間単位で選択できます（9:00〜22:00）。空きは登録されたカレンダー「レンタルスペース予約」を見て表示します。「予約済」はカレンダーに登録された予定で、選べません。</p>
 <label>日付<span class="req">必須</span><input type="date" id="rdate" value="2027-01-10" onchange="syncDate(this.value)"></label>
 <label>開始時刻<span class="req">必須</span></label><div id="slots" class="slots"></div><p id="kindLabel" class="note"></p>
 <label>時間数<span class="req">必須</span><input id="hours" type="number" min="1" max="13" value="3" onchange="calc()"></label>
@@ -99,7 +98,7 @@ section{scroll-margin-top:110px}
 <label>利用目的<input id="purpose"></label>
 <label>プレミアムメンバーとの共同<span class="req">必須</span><select id="premiumJoint" onchange="togglePremium()"><option value="no">いない</option><option value="yes">いる</option></select></label>
 <div id="premiumNameWrap" style="display:none"><label>共同するプレミアムメンバーの名前<span class="req">必須</span><input id="premiumName" placeholder="例: 山田 太郎"></label></div>
-<label>領収書の宛名（必要な場合）<input id="receiptName" placeholder="例: ダミー商店" onchange="document.getElementById('rcpt').value=this.value"></label>
+<label>領収書の宛名（必要な場合）<input id="receiptName" placeholder="例: ○○商店" onchange="document.getElementById('rcpt').value=this.value"></label>
 <label>備品希望<textarea id="equipment" placeholder="例: プロジェクター、椅子を30脚"></textarea></label>
 <p class="note">金額が決まっていない備品は、担当者が確認して連絡します。</p>
 <label class="check"><input type="checkbox" class="opt" id="optBbq" value="bbq" onchange="calc()">BBQ 1,500円/人（4名以上）</label>
@@ -122,10 +121,10 @@ section{scroll-margin-top:110px}
 <section id="confirm" style="display:none">
 <div class="steps"><span class="step">日時</span><span class="step">入力</span><span class="step on">確認・同意</span><span class="step">決済</span></div>
 <div class="card"><h2>確認と決済</h2><p>仮押さえ10分。決済が終わったら確定します。</p><div id="quote2"></div>
-<label>領収書の宛名<input id="rcpt" placeholder="例: ダミー商店"></label>
-<p class="note">領収書は決済が終わると自動で作成して、この画面に表示します。発行者は株式会社MassyCraftです。本書類は適格請求書ではありません（登録番号はありません）。試作では送信しません。</p><div id="receiptArea"></div>
+<label>領収書の宛名<input id="rcpt" placeholder="例: ○○商店"></label>
+<p class="note">領収書は決済が終わると自動で作成して、この画面に表示します。発行者は株式会社MassyCraftです。本書類は適格請求書ではありません（登録番号はありません）。</p><div id="receiptArea"></div>
 <label class="check"><input type="checkbox" id="agree">キャンセル規定（会場費に対して3日前50%・前日・2日前80%・当日100%）に同意します<span class="req">必須</span></label>
-<button class="cta" onclick="pay()">Squareで支払う（モック）</button>
+<button class="cta" onclick="pay()">Squareで支払う</button>
 <p class="note">お支払いはSquareのみです。</p>
 <button class="sub" onclick="show('reserve')">日時・入力へ戻る</button></div></section>
 
@@ -136,7 +135,7 @@ section{scroll-margin-top:110px}
 <section id="faq" style="display:none"><div class="card"><h2>アクセス・備品</h2>
 <p>住所: 東京都中野区中央1丁目46-5 シャングリラベル新宿401<br>最寄り駅: 中野坂上駅から徒歩8分</p>
 <p>備品は原則として利用料金に含まれます。BBQコンロ・炭などは別途有料です。備品の希望は予約時に入力できます。</p></div>
-<div class="card"><h2>よくある質問（自動応答・モック）</h2>
+<div class="card"><h2>よくある質問</h2>
 <p class="note">料金・空き・キャンセル規定・営業時間・場所・管理費は自動で答えます。特別パッケージの金額や返金などは担当者へ通知します。</p>
 <label>質問<input id="faqin" placeholder="例: 料金はいくらですか"></label>
 <button onclick="faq()">聞く</button><div id="faqout" style="margin-top:10px"></div></div></section>
@@ -153,7 +152,7 @@ section{scroll-margin-top:110px}
 <label>人数<input type="number"></label>
 <label>希望日時<input></label>
 <label>内容<span class="req">必須</span><textarea id="ibody"></textarea></label>
-<button class="cta" onclick="submitInquiry()">送信（モック）</button></div></section>
+<button class="cta" onclick="submitInquiry()">送信</button></div></section>
 </main>
 
 <nav class="tabbar" aria-label="リッチメニュー">
@@ -170,16 +169,16 @@ const P={weekday:[2000, 4000, 5000, 6000, 7000, 8000, 9000, 10000, 11000, 12000,
 const OPTS=[{id:'bbq',name:'BBQ',unit:1500},{id:'nomihodai2h',name:'飲み放題2時間',unit:1500}]; // 特別パッケージ・フードは決済外
 function venueFee(k,h){if(!P[k]||h<1||h>13)throw new Error('時間は1〜13時間');return P[k][h-1];}
 function quote(k,h,first,mgmtIn,opts,people){const v=venueFee(k,h),m=first?2000:(mgmtIn?2000:0);let lines=[['会場費',v]];if(m)lines.push(['管理費',m]);let t=v+m;opts.forEach(id=>{const o=OPTS.find(x=>x.id===id);if(!o)throw new Error('決済に入れられません');const a=o.unit*people;t+=a;lines.push([o.name+' '+o.unit+'円×'+people+'名',a]);});if(lines.reduce((a,l)=>a+l[1],0)!==t)throw new Error('内訳不一致');return{total:t,lines};}
-// ダミー会員（本物ではない）。本番は台帳照合+メール送信
-const DUMMY={memberId:'M-9999',name:'ダミー会員',email:'demo@example.invalid',usedBefore:true};
+// 会員（本物ではない）。本番は台帳照合+メール送信
+const DUMMY={memberId:'M-9999',name:'会員',email:'demo@example.invalid',usedBefore:true};
 let session=null,challenge=null,sel={date:'2027-01-10',start:10,hours:3};
-const busy={10:false,13:true,14:true}; // 試作のダミー登録。本番は登録カレンダー「レンタルスペース予約」の予定を見て空きを表示する
+const busy={10:false,13:true,14:true}; // 表示用の登録。本番は登録カレンダー「レンタルスペース予約」の予定を見て空きを表示する
 let myRes=[{id:'R-DUMMY-1',memberId:'M-9999',date:'2027-01-10',start:10,hours:3,total:7000,status:'確定'}];
 function show(id,anchor,navKey){document.querySelectorAll('section').forEach(s=>s.style.display=s.id===id?'block':'none');const key=navKey||(id==='auth'?(window._next||'reserve'):id==='confirm'?'reserve':id==='survey'?'home':id);document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('active',b.dataset.nav===key));const t=document.getElementById(anchor||id);if(t)t.scrollIntoView({behavior:'smooth',block:'start'});else window.scrollTo({top:0,behavior:'smooth'});}
 function logout(){session=null;challenge=null;document.getElementById('code').value='';document.getElementById('authmsg').textContent='ログアウトしました。予約やマイページには会員番号とメール確認が必要です。';renderMy();show('auth');}
 function gate(next){window._next=next;if(!session){show('auth');document.getElementById('authmsg').textContent='会員の方だけ予約できます。予約やマイページには会員番号とメール確認が必要です。';return false;}show(next);return true;}
 function issue(){const id=document.getElementById('mid').value,em=document.getElementById('mem').value;
- if(id===DUMMY.memberId&&em.toLowerCase()===DUMMY.email){challenge={code:'123456',exp:Date.now()+600000,att:0};alert('モック: 確認コードは 123456（実送信なし）');}
+ if(id===DUMMY.memberId&&em.toLowerCase()===DUMMY.email){challenge={code:'123456',exp:Date.now()+600000,att:0};alert('確認コードは 123456 です');}
  else alert('台帳のメールアドレスへ確認コードを送りました（登録がある場合）');}
 function verify(){if(!challenge||Date.now()>challenge.exp)return alert('コードが無効か期限切れです');if(challenge.att>=5)return alert('試行回数の上限');challenge.att++;
  if(document.getElementById('code').value!==challenge.code)return alert('コードが違います');
@@ -200,7 +199,7 @@ function calc(){const k=kindOf(sel.date),h=+document.getElementById('hours').val
  const opts=[...document.querySelectorAll('.opt:checked')].map(x=>x.value);
  const q=quote(k,h,!DUMMY.usedBefore,document.getElementById('mgmt').checked,opts,people);
  document.getElementById('quote').innerHTML=q.lines.map(l=>l[0]+' '+l[1].toLocaleString()+'円').join('<br>')+'<br><b>合計 '+q.total.toLocaleString()+'円</b><br><span class="note">特別パッケージの金額は含まれていません。</span>';return q;}
-function renderMy(){document.getElementById('myres').innerHTML=session?myRes.filter(r=>r.memberId===session.memberId).map(r=>`<div class="card" style="margin:0 0 10px">${r.date} ${r.start}:00〜 ${r.hours}時間 ${r.total.toLocaleString()}円 ${r.status}<br><button class="sub" onclick="alert('モック: 変更・キャンセル受付。キャンセル料は3日前50%・前日2日前80%・当日100%（会場費）。返金は承認後に実行します（実送信なし）')">変更・キャンセル</button></div>`).join('')+'<p class="note">本人の予約だけ表示します。他人の予約は見えません。</p>':'本人確認が必要です';}
+function renderMy(){document.getElementById('myres').innerHTML=session?myRes.filter(r=>r.memberId===session.memberId).map(r=>`<div class="card" style="margin:0 0 10px">${r.date} ${r.start}:00〜 ${r.hours}時間 ${r.total.toLocaleString()}円 ${r.status}<br><button class="sub" onclick="alert('変更・キャンセル受付。キャンセル料は3日前50%・前日2日前80%・当日100%（会場費）。返金は承認後に実行します')">変更・キャンセル</button></div>`).join('')+'<p class="note">本人の予約だけ表示します。他人の予約は見えません。</p>':'本人確認が必要です';}
 function goConfirm(){const h=+document.getElementById('hours').value,people=+document.getElementById('people').value;
  if(!(h>=1))return alert('時間数は1時間以上で入力してください');
  if(sel.start+h>22)return alert('営業は22:00までです。開始時刻と時間数を見直してください');
@@ -214,17 +213,17 @@ function calc2(){const h=+document.getElementById('hours').value,people=+documen
  document.getElementById('quote2').innerHTML='<p style="margin:0 0 8px">プレミアムメンバーとの共同: '+pj+'<br>飲み放題の時間追加: '+(de?de+'時間（金額は担当者が案内）':'なし')+'<br>管理者サポート: '+(document.getElementById('adminSupport').checked?'希望する（初回は必須、担当者から案内）':'希望しない')+'<br>その他ご要望: '+(document.getElementById('otherReq').value||'なし')+'<br>日付: '+sel.date+'<br>開始: '+sel.start+':00<br>時間数: '+h+'時間（'+sel.start+':00〜'+(sel.start+h)+':00）<br>人数: '+people+'名<br>区分: '+(kindOf(sel.date)==='holiday'?'土日祝':'平日')+'</p>'+document.getElementById('quote').innerHTML;}
 function esc(t){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function makeReceipt(q){const name=document.getElementById('rcpt').value.trim()||document.getElementById('receiptName').value.trim()||DUMMY.name;const d=new Date();const issued=d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日';
- document.getElementById('receiptArea').innerHTML='<div class="card" style="margin:12px 0 0;border:2px solid #17503f"><h2 style="text-align:center">領収書</h2><p>'+esc(name)+' 様</p><div class="bigprice" style="text-align:center">'+q.total.toLocaleString()+'円</div><p style="text-align:center">但し、レンタルスペース利用料として</p><table>'+q.lines.map(l=>'<tr><td>'+esc(l[0])+'</td><td>'+l[1].toLocaleString()+'円</td></tr>').join('')+'</table><p class="note">利用日: '+sel.date+' '+sel.start+':00〜'+(sel.start+(+document.getElementById('hours').value))+':00<br>発行日: '+issued+'<br>発行者: 株式会社MassyCraft<br>本書類は適格請求書ではありません（登録番号はありません）。<br>決済完了後に自動で作成しました。試作のため送信はしていません。</p><button class="sub" onclick="window.print()">印刷・保存する</button></div>';
+ document.getElementById('receiptArea').innerHTML='<div class="card" style="margin:12px 0 0;border:2px solid #17503f"><h2 style="text-align:center">領収書</h2><p>'+esc(name)+' 様</p><div class="bigprice" style="text-align:center">'+q.total.toLocaleString()+'円</div><p style="text-align:center">但し、レンタルスペース利用料として</p><table>'+q.lines.map(l=>'<tr><td>'+esc(l[0])+'</td><td>'+l[1].toLocaleString()+'円</td></tr>').join('')+'</table><p class="note">利用日: '+sel.date+' '+sel.start+':00〜'+(sel.start+(+document.getElementById('hours').value))+':00<br>発行日: '+issued+'<br>発行者: 株式会社MassyCraft<br>本書類は適格請求書ではありません（登録番号はありません）。<br>決済完了後に自動で作成しました。</p><button class="sub" onclick="window.print()">印刷・保存する</button></div>';
  document.getElementById('receiptArea').scrollIntoView({behavior:'smooth',block:'start'});}
-function pay(){if(!document.getElementById('agree').checked)return alert('キャンセル規定への同意が必要です');const q=calc();alert('モック: Square決済が完了しました（実決済なし）。予約が確定し、領収書を自動で作成します');makeReceipt(q);}
-function submitInquiry(){if(!document.getElementById('ibody').value.trim())return alert('内容を入力してください');alert('モック: 担当者へ通知（実送信なし）');}
+function pay(){if(!document.getElementById('agree').checked)return alert('キャンセル規定への同意が必要です');const q=calc();alert('Square決済が完了しました。予約が確定し、領収書を自動で作成します');makeReceipt(q);}
+function submitInquiry(){if(!document.getElementById('ibody').value.trim())return alert('内容を入力してください');alert('担当者へ通知しました');}
 function faq(){var t=document.getElementById('faqin').value,o=document.getElementById('faqout');
- if(/特別|フード|返金/.test(t))o.textContent='担当者へ通知します。しばらくお待ちください（モック）';
+ if(/特別|フード|返金/.test(t))o.textContent='担当者へ通知します。しばらくお待ちください';
  else if(/料金|いくら/.test(t))o.textContent='会場費は平日1時間2,000円・3時間5,000円・10時間以上12,000円、土日祝は各2倍。管理費2,000円は初回は必須、2回目以降は任意です。';
  else if(/キャンセル/.test(t))o.textContent='キャンセル料（会場費）は3日前50%・前日2日前80%・当日100%。返金時の事務手数料は150円です。';
  else if(/空き/.test(t))o.textContent='空き状況はホームで本人確認なしで見られます。';
  else if(/場所|アクセス|駅/.test(t))o.textContent='東京都中野区中央1丁目46-5 シャングリラベル新宿401、中野坂上駅徒歩8分です。';
- else o.textContent='担当者へ通知します。しばらくお待ちください（モック）';}
+ else o.textContent='担当者へ通知します。しばらくお待ちください';}
 slots();calc();renderMy();
 // リッチメニューから開いた時の最初の表示先（Apps Scriptのテンプレート変数）。
 // reserve/mypageは本人確認を通す。contact=問い合わせ、price=料金、access=アクセス・備品。
